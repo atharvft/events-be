@@ -1,5 +1,15 @@
 let { MongoClient, ObjectId } = require("mongodb");
-let url = process.env.MONGO_URL;
+let fs = require("fs");
+let path = require("path");
+
+let getEnvValue = (key) => {
+    let envPath = path.join(__dirname, "..", ".env");
+    let envData = fs.readFileSync(envPath, "utf8");
+    let line = envData.split(/\r?\n/).find((entry) => entry.startsWith(`${key}=`));
+    return line ? line.slice(key.length + 1) : "";
+};
+
+let url = process.env.MONGO_URL || getEnvValue("MONGO_URL");
     
 let addBooking=(obj,res)=>{
     let client = new MongoClient(url);
