@@ -4,6 +4,10 @@ let path = require("path");
 
 let getEnvValue = (key) => {
     let envPath = path.join(__dirname, "..", ".env");
+    if (!fs.existsSync(envPath)) {
+        return "";
+    }
+
     let envData = fs.readFileSync(envPath, "utf8");
     let line = envData.split(/\r?\n/).find((entry) => entry.startsWith(`${key}=`));
     return line ? line.slice(key.length + 1) : "";
